@@ -1,0 +1,6 @@
+title: Paperless Finder
+description: Your Paperless-ngx documents in the macOS Finder sidebar
+markdown: kramdown
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }

@@ -1,17 +1,40 @@
-# Paperless Finder
+<p align="center"><img src="docs/assets/icon.png" width="128" alt=""></p>
+<h1 align="center">Paperless Finder</h1>
+<p align="center">Your <a href="https://docs.paperless-ngx.com">Paperless-ngx</a> documents in the macOS Finder sidebar.</p>
+<p align="center">
+  <a href="https://github.com/svenwal/paperless-finder/releases/latest"><b>Download</b></a> ·
+  <a href="https://svenwal.github.io/paperless-finder/"><b>Documentation</b></a>
+</p>
 
-Shows your Paperless-ngx documents in the macOS Finder sidebar (File Provider extension, talks directly to the Paperless REST API).
+![Animation: browsing documents and dropping a PDF into Inbox](docs/assets/demo.svg)
 
-Folders: Correspondents, Tags, Document types, Years (read-only) and Inbox (drop files to upload).
+## Features
+- Browse by **Correspondents**, **Tags**, **Document types** and **Years**
+- Open documents in any app; files are downloaded on demand
+- Upload by dropping files into **Inbox**
+- Never renames, changes or deletes documents on the server
+- Checks your token's permissions and tells you what to fix
+- Server address and token are kept in the macOS Keychain
+- Native File Provider extension, talking directly to the Paperless REST API
 
-## Build
-1. Set `DEVELOPMENT_TEAM` in `project.yml` to your Apple team ID (currently set).
-2. `xcodegen generate && open PaperlessFinder.xcodeproj`, run the *PaperlessFinder* scheme.
-3. Enter server URL + API token, click **Connect**. "Paperless" appears in the Finder sidebar.
+## Install
+Requires macOS 13 or later and a Paperless-ngx server reachable over HTTPS.
 
-## Permissions
-The app checks what the token's user may do and tells you what to change in Paperless
-(Settings → Users & Groups) if e.g. *Add Document* is missing. Click **Re-check permissions** afterwards – no new token needed.
+1. Download the DMG from the [latest release](https://github.com/svenwal/paperless-finder/releases/latest) and drag the app to Applications.
+2. Start it, enter your server address and API token (Paperless → **My Profile**), and click **Connect**.
+3. **Paperless** appears in the Finder sidebar.
 
-## Tests
-`cd PaperlessKit && swift test`
+## Screenshots
+<p>
+  <img src="docs/assets/connected.png" width="49%" alt="Connected, all permissions granted">
+  <img src="docs/assets/read-only-dark.png" width="49%" alt="Dark mode, explaining how to enable uploads">
+</p>
+
+## Documentation
+- [Install and permissions](docs/install.md)
+- [Usage](docs/usage.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Building, testing and releasing](docs/development.md)
+
+---
+Independent project, not affiliated with Paperless-ngx.

@@ -7,6 +7,9 @@ settings:
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: 6KUJKPXRC9
     CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
 packages:
   PaperlessKit: { path: PaperlessKit }
 targets:
