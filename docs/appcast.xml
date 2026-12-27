@@ -1,0 +1,15 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Paperless Finder</title>
+        <item>
+            <title>1.1.0</title>
+            <pubDate>Sun, 27 Dec 2026 13:16:02 +0100</pubDate>
+            <link>https://svenwal.github.io/paperless-finder/</link>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/svenwal/paperless-finder/releases/download/v1.1.0/PaperlessFinder-1.1.0.dmg" length="2589716" type="application/octet-stream" sparkle:edSignature="/vh5hQ9fNFMVmGNtOefSM9XxKVeP1Nv/8tQ9XkfB5WxERKm5Ms5LRf4Wxr8fm0kUgZp6CsDbTNq1aLWBo28iCQ=="/>
+        </item>
+    </channel>
+</rss>
