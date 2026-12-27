@@ -38,7 +38,7 @@ Requires macOS 13 or later and a Paperless-ngx server reachable over HTTPS.
 - [Building, testing and releasing](docs/development.md)
 
 ## License
-[MIT](LICENSE)
+[MIT](LICENSE). Bundled third-party software: [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES).
 
 ---
 Independent project, not affiliated with Paperless-ngx.

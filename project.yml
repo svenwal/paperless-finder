@@ -17,7 +17,14 @@ targets:
   PaperlessFinder:
     type: application
     platform: macOS
-    sources: [App, Shared]
+    sources:
+      - App
+      - Shared
+      # Licence notices shipped inside the app (Contents/Resources).
+      - path: LICENSE
+        buildPhase: resources
+      - path: THIRD-PARTY-LICENSES
+        buildPhase: resources
     entitlements:
       path: App/PaperlessFinder.entitlements
       properties:
