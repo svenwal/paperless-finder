@@ -20,7 +20,7 @@ git fetch -q origin
 [ "$(git rev-parse HEAD)" = "$(git rev-parse '@{u}')" ] || { echo "Push (or pull) first." >&2; exit 1; }
 xcrun notarytool history --keychain-profile "$PROFILE" >/dev/null
 # Sparkle only offers an update if the build number goes up.
-LAST=$(sed -n 's/.*<sparkle:version>\([0-9]*\)<.*/\1/p' docs/appcast.xml 2>/dev/null | sort -n | tail -1)
+LAST=$(sed -n 's/.*<sparkle:version>\([0-9]*\)<.*/\1/p' docs/appcast.xml 2>/dev/null | sort -n | tail -1 || true)
 [ "$BUILD" -gt "${LAST:-0}" ] || { echo "Raise CURRENT_PROJECT_VERSION above $LAST." >&2; exit 1; }
 
 rm -rf "$OUT"; mkdir -p "$OUT/dmg"
