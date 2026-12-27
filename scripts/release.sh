@@ -14,7 +14,9 @@ DMG="$OUT/PaperlessFinder-$VERSION.dmg"
 BUILD=$(awk '/CURRENT_PROJECT_VERSION:/{gsub(/"/,"",$2); print $2}' project.yml)
 SPARKLE="$OUT/dd/SourcePackages/artifacts/sparkle/Sparkle/bin"
 REPO=https://github.com/svenwal/paperless-finder
+NOTES="release-notes/$VERSION.md"   # shown on the GitHub release page and in the update dialog
 
+[ -f "$NOTES" ] || { echo "Write $NOTES first." >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "Commit your changes first." >&2; exit 1; }
 git fetch -q origin
 [ "$(git rev-parse HEAD)" = "$(git rev-parse '@{u}')" ] || { echo "Push (or pull) first." >&2; exit 1; }
@@ -66,15 +68,15 @@ spctl --assess --type open --context context:primary-signature -v "$DMG"
 # Signed update feed; previous entries are kept.
 mkdir -p "$OUT/appcast"
 cp "$DMG" "$OUT/appcast/"
+cp "$NOTES" "$OUT/appcast/$(basename "$DMG" .dmg).md"
 [ ! -f docs/appcast.xml ] || cp docs/appcast.xml "$OUT/appcast/"
-"$SPARKLE/generate_appcast" --account paperless-finder --maximum-deltas 0 \
+"$SPARKLE/generate_appcast" --account paperless-finder --maximum-deltas 0 --embed-release-notes \
   --download-url-prefix "$REPO/releases/download/v$VERSION/" \
   --link https://svenwal.github.io/paperless-finder/ "$OUT/appcast"
 grep -q "sparkle:edSignature" "$OUT/appcast/appcast.xml" || { echo "Appcast is not signed." >&2; exit 1; }
 
 gh release create "v$VERSION" "$DMG" "$DMG.sha256" --target "$(git rev-parse HEAD)" \
-  --title "Paperless Finder $VERSION" --generate-notes \
-  --notes "Developer ID signed and notarized. Requires macOS 13 or later. Open the DMG and drag Paperless Finder to Applications."
+  --title "Paperless Finder $VERSION" --notes-file "$NOTES"
 
 # Publish the feed only now that the download exists.
 cp "$OUT/appcast/appcast.xml" docs/appcast.xml
