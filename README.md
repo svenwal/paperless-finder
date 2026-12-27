@@ -37,5 +37,8 @@ Requires macOS 13 or later and a Paperless-ngx server reachable over HTTPS.
 - [Troubleshooting](docs/troubleshooting.md)
 - [Building, testing and releasing](docs/development.md)
 
+## License
+[MIT](LICENSE)
+
 ---
 Independent project, not affiliated with Paperless-ngx.
