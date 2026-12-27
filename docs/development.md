@@ -32,10 +32,12 @@ Needs a *Developer ID Application* certificate. Store notary credentials once:
 xcrun notarytool store-credentials paperless-finder --apple-id <apple-id> --team-id <team-id>
 ```
 
-Then bump `MARKETING_VERSION` in `project.yml`, commit, push and run:
+Updates are signed with a Sparkle EdDSA key kept in the Keychain under the account `paperless-finder`. Back it up with `generate_keys --account paperless-finder -x <file>` and keep that file out of the repository. A fork needs its own key (`SUPublicEDKey`) and feed (`SUFeedURL`).
+
+Then bump `MARKETING_VERSION` **and** `CURRENT_PROJECT_VERSION` in `project.yml`, commit, push and run:
 
 ```sh
 scripts/release.sh
 ```
 
-It builds, signs, notarizes and staples the app and the DMG, then publishes a GitHub release.
+It builds, signs, notarizes and staples the app and the DMG, then publishes a GitHub release and the update feed `docs/appcast.xml`.

@@ -16,6 +16,7 @@
 - Checks your token's permissions and tells you what to fix
 - Server address and token are kept in the macOS Keychain
 - Native File Provider extension, talking directly to the Paperless REST API
+- Signed automatic updates via [Sparkle](https://sparkle-project.org) (the update check fetches a feed from GitHub)
 
 ## Install
 Requires macOS 13 or later and a Paperless-ngx server reachable over HTTPS.

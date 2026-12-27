@@ -22,8 +22,9 @@ macOS 13 Ventura or later · Developer ID signed and notarized · [Installation 
 | Inbox | Drop files here to upload them to Paperless |
 
 - **Native.** Built on Apple's File Provider framework, so it works in Finder and in Open and Save dialogs.
-- **Direct.** Talks only to your Paperless server's REST API. No middleman, no sync service.
+- **Direct.** Your documents go only between your Mac and your Paperless server's REST API. No middleman, no sync service.
 - **Safe.** Never renames, changes or deletes documents on the server. The only write is an upload.
+- **Up to date.** Signed automatic updates via [Sparkle](https://sparkle-project.org); the update check fetches a feed from GitHub.
 - **Private.** Server address and API token are stored in the macOS Keychain.
 
 ## Screenshots

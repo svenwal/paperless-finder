@@ -33,7 +33,9 @@ The app shows what the token's user may do.
 Grant missing ones in Paperless under **Settings → Users & Groups**, then click **Re-check permissions**. No new token is needed.
 
 ## Update
-Quit the app, then drag the new version over the old one in Applications and start it.
+From 1.1.0 on the app updates itself. On the second start it asks whether to check automatically; you can also choose **Paperless Finder → Check for Updates…** at any time. Updates are downloaded from GitHub and only installed if their signature is valid.
+
+Coming from 1.0.0? Update once by hand: quit the app and drag the new version over the old one in Applications.
 
 ## Uninstall
 Click **Disconnect** (removes the Finder location and the stored credentials), quit the app and move it to the Trash.
